@@ -83,6 +83,32 @@ const experiences = [
   },
 ];
 
+// Navo project umervo hoy to ek navo { ... }, block umero.
+// type: 'Company project' | 'Client project' | 'Demo project'
+// images: ek ke vadhare. Vadhare hoy to slider banse.
+// tech: [] khali hoy to chips nahi dekhay. Jyare tame kaho tyare bharo.
+const projects = [
+  {
+    title: 'Online Course App',
+    type: 'Company project',
+    images: ['Images/course-1.png', 'Images/course-2.png', 'Images/course-3.png'],
+    summary: 'Learners pick a technology, such as Flutter basics or Android, and watch lessons in a video player with PDF notes. Videos and PDFs unlock after purchase.',
+    details: 'Learners browse courses grouped by technology, such as Flutter basics, Android and more. Each course opens on a page with a video player at the top, where the first lesson plays by default, and the course parts listed below. Every part can be expanded or collapsed with an arrow and has a YouTube link and a PDF to download. After purchase, tapping a link changes the video in the player. Without a purchase, the app asks the learner to buy first.',
+    features: [
+      'Courses grouped by technology: Flutter basics, Android and more',
+      'Course page with a video player, first lesson plays by default',
+      'Lesson parts that expand and collapse with an up and down arrow',
+      'Each part has a YouTube video link and a PDF download',
+      'Tapping a link changes the video in the player after purchase',
+      'Bottom button shows Play or Buy with the price',
+      'If not purchased, the app asks the user to buy first',
+      'Login is needed to buy',
+      'Settings page with light and dark theme',
+    ],
+    tech: [],
+  },
+];
+
 /* ---------- Common elements ---------- */
 const header = document.getElementById('header');
 const toTop  = document.getElementById('toTop');
@@ -167,6 +193,104 @@ function renderExperience() {
 
 renderExperience();
 
+/* ---------- PROJECTS (cards + popup) ---------- */
+const ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>';
+const ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+const ARROW_UR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+function sliderHTML(images, alt) {
+  const many = images.length > 1;
+  return `
+    <div class="slider">
+      <div class="slides">${images.map((src) => `<img src="${src}" alt="${alt} (illustrative design)" loading="lazy">`).join('')}</div>
+      ${many ? `
+        <button class="s-btn prev" type="button" aria-label="Previous image">${ARROW_L}</button>
+        <button class="s-btn next" type="button" aria-label="Next image">${ARROW_R}</button>
+        <div class="dots">${images.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"></span>`).join('')}</div>` : ''}
+    </div>`;
+}
+
+function bindSliders(root) {
+  root.querySelectorAll('.slider').forEach((sl) => {
+    const slides = sl.querySelector('.slides');
+    const dots = sl.querySelectorAll('.dots span');
+    const n = slides.children.length;
+    let i = 0;
+    const go = (k) => {
+      i = (k + n) % n;
+      slides.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    };
+    const prev = sl.querySelector('.prev');
+    const next = sl.querySelector('.next');
+    if (prev) prev.addEventListener('click', () => go(i - 1));
+    if (next) next.addEventListener('click', () => go(i + 1));
+  });
+}
+
+function renderProjects() {
+  const box = document.getElementById('work-grid');
+  if (!box) return;
+  box.innerHTML = projects.map((p, idx) => `
+    <article class="work-card">
+      ${sliderHTML(p.images, p.title)}
+      <div class="work-body">
+        <div class="tags"><span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span></div>
+        <h3>${p.title}</h3>
+        <p class="sum">${p.summary}</p>
+        <button class="more-btn" type="button" data-open="${idx}">Read more ${ARROW_UR}</button>
+      </div>
+    </article>`).join('');
+  bindSliders(box);
+}
+renderProjects();
+
+/* ---------- POPUP ---------- */
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modal-body');
+let lastFocus = null;
+
+function openProject(idx) {
+  const p = projects[idx];
+  if (!p || !modal) return;
+  lastFocus = document.activeElement;
+
+  modalBody.innerHTML = `
+    ${sliderHTML(p.images, p.title)}
+    <div class="modal-content">
+      <div class="tags"><span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span></div>
+      <h3 id="modalTitle">${p.title}</h3>
+      <p class="modal-desc">${p.details}</p>
+      <h4>Features</h4>
+      <ul class="features">${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+      ${p.tech && p.tech.length ? `<h4>Technology</h4><div class="chips">${p.tech.map((t) => `<span class="chip">${t}</span>`).join('')}</div>` : ''}
+      <p class="modal-note">The screens are illustrations I designed to show these features. They are not screenshots of the live or real app.</p>
+    </div>`;
+  bindSliders(modalBody);
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  modal.querySelector('.modal-close').focus();
+}
+
+function closeProject() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  if (lastFocus) lastFocus.focus();
+}
+
+document.addEventListener('click', (e) => {
+  const open = e.target.closest('[data-open]');
+  if (open) openProject(Number(open.dataset.open));
+  if (e.target.closest('[data-close]')) closeProject();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('open')) closeProject();
+});
+
 // "Choose Service" dropdown services array mathi aapoaap bharase
 function fillServiceOptions() {
   const sel = document.getElementById('serviceSelect');
@@ -185,18 +309,10 @@ fillServiceOptions();
    Niche scroll: upar sarki ne chhupay
    Upar scroll: white bg + shadow sathe niche slide thai ne aave
    Ekdum upar pachha: pachho transparent                           */
-let lastY = window.scrollY;
 
 function updateHeader() {
   if (!header) return;
-  const y = window.scrollY;
-
-  header.classList.toggle('scrolled', y > 60);
-
-  if (y > lastY && y > 120) header.classList.add('hide');
-  else if (y < lastY)       header.classList.remove('hide');
-
-  lastY = y;
+  header.classList.toggle('scrolled', window.scrollY > 60);
 }
 
 function setHeaderSpace() {
@@ -226,6 +342,7 @@ function smoothTo(y) {
 }
 
 window.addEventListener('wheel', (e) => {
+  if (document.body.classList.contains('modal-open')) return;   // popup khulyu hoy tyare normal scroll
   if (e.ctrlKey) return;                         // zoom ne na rokvu
   e.preventDefault();
   const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
@@ -382,6 +499,26 @@ if (form) {
   form.querySelectorAll('.field').forEach((f) =>
     f.addEventListener('input', () => f.classList.remove('invalid'))
   );
+}
+
+
+/* ---------- BADGE: scroll direction pramane animation ----------
+   Niche scroll: badge smooth niche jay ane ubho rahe.
+   Upar scroll: badge smooth upar jay ane ubho rahe.            */
+const badge = document.querySelector('.badge');
+
+if (badge) {
+  const DOWN = 30;    // niche ketlu jay (px)
+  const UP   = -15;   // upar ketlu jay (px)
+  let lastBadgeY = window.scrollY;
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastBadgeY) < 4) return;        // nana hilchal ignore
+
+    badge.style.setProperty('--by', (y > lastBadgeY ? DOWN : UP) + 'px');
+    lastBadgeY = y;
+  }, { passive: true });
 }
   
 }
