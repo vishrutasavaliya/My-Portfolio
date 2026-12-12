@@ -1,13 +1,15 @@
 /* =====================================================
    script.js: Vishruta Portfolio
-   1. DATA (skills, services): ahi j navo data umero
+   1. DATA (skills, services, contacts, experiences, projects, demos)
    2. Cards banavo
-   3. Header (scroll par transparent / white)
-   4. Smooth scroll
-   5. Back to top
+   3. Projects (featured card + list + popup)
+   4. Header
+   5. Smooth scroll
    6. Text animation
    7. Progress bars
    8. Custom cursor
+   9. Contact form
+   10. Badge animation
    ===================================================== */
 
 /* ---------- 1. DATA ---------- */
@@ -17,7 +19,7 @@ const skills = [
   { name: 'Android',    icon: 'Images/android.png',   text: 'I build Android apps with a clean look and smooth performance.',   percent: 90 },
   { name: 'WordPress',  icon: 'Images/wordpress.png', text: 'I create WordPress websites, from setup to a finished design.',    percent: 85 },
   { name: 'HTML & CSS', icon: 'Images/html.png',      text: 'I write simple, responsive pages that look good on every screen.', percent: 75 },
-  { name: 'Figma', icon: 'Images/figma.png', text: 'I design simple, clean screens before building them.', percent: 60 },
+  { name: 'Figma',      icon: 'Images/figma.png',     text: 'I design simple, clean screens before building them.',             percent: 60 },
 ];
 
 // Number (01, 02...) auto aavse.
@@ -44,14 +46,14 @@ const services = [
   },
 ];
 
-
+// href khali '' rakho to link nahi banse (jem k address mate).
 const contacts = [
   {
-    label: 'Phone', value: '+91 79842 41381', href: 'tel:+910000000000',
+    label: 'Phone', value: '+91 79842 41381', href: 'tel:+917984241381',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
   },
   {
-    label: 'Email', value: 'vishrutasavaliya@gmail.com', href: 'mailto:youremail@example.com',
+    label: 'Email', value: 'vishrutasavaliya@gmail.com', href: 'mailto:vishrutasavaliya@gmail.com',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
   },
   {
@@ -60,6 +62,7 @@ const contacts = [
   },
 ];
 
+// Navo job umervo hoy to ek navi { ... }, line umero. logo: 'Images/xyz.png' (optional)
 const experiences = [
   {
     role: 'Android Developer', period: 'Oct 2024 – Present',
@@ -86,7 +89,7 @@ const experiences = [
 // Navo project umervo hoy to ek navo { ... }, block umero.
 // type: 'Company project' | 'Client project' | 'Demo project'
 // images: ek ke vadhare. Vadhare hoy to slider banse.
-// tech: [] khali hoy to chips nahi dekhay. Jyare tame kaho tyare bharo.
+// tech: [] khali hoy to chips nahi dekhay.
 const projects = [
   {
     title: 'Online Course App',
@@ -107,6 +110,93 @@ const projects = [
     ],
     tech: [],
   },
+  {
+    title: 'Create Post and Short Video App',
+    type: 'Client project',
+    images: ['Images/video-1.png', 'Images/video-2.png', 'Images/video-3.png'],
+    summary: 'Users sign up with email or Google, share posts and short videos in a social feed, and follow other people. Videos can be recorded in the app or picked from the gallery.',
+    details: 'The app opens with a splash screen and a login page where users can sign in with email or Google. The home screen is a social feed of posts and short videos. Users can create a video by recording it with a custom camera inside the app, or by uploading one from the gallery. Each user has a profile that shows all their own posts and videos, along with their followers and following lists.',
+    features: [
+      'Splash screen and login with email or Google',
+      'Social feed with posts and short videos',
+      'Custom video recording inside the app',
+      'Upload a video from the gallery',
+      'Own profile that shows all your posts and videos',
+      'Followers and following lists with their profiles',
+    ],
+    tech: [],
+  },
+  {
+    title: 'One-to-One Video Call and Chat App',
+    type: 'Client project',
+    images: ['Images/call-1.png', 'Images/call-2.png', 'Images/call-3.png'],
+    summary: 'Users log in with a mobile number and OTP, Google or email, browse people from different countries, and start one-to-one chats or video calls. Calls use coins that users can buy.',
+    details: 'The app opens with a splash screen and a login page where users can sign in with a mobile number and OTP, with Google or with email. The discover screen shows people who can be filtered by country, and each person has a profile with an about section, interests and languages. From there a user can start a chat or a one-to-one video call. During a call the screen shows a timer and the coin rate per minute. Users have their own profile with a coin balance, a favorites list, and a screen to buy coin packs.',
+    features: [
+      'Splash screen and login with mobile number and OTP, Google or email',
+      'Discover people, with a filter by country',
+      'Profile details with about, interests and languages',
+      'Chat with other users',
+      'One-to-one video call with a call timer and coin rate per minute',
+      'Own profile with coin balance, followers and following',
+      'Favorite people list',
+      'Buy coins with coin packs',
+    ],
+    tech: [],
+  },
+  {
+    title: 'Expense Manager App',
+    type: 'Company project',
+    images: ['Images/expense-1.png', 'Images/expense-2.png', 'Images/expense-3.png'],
+    summary: 'Users track daily income and expenses with charts, add transactions with categories and receipts, and split shared expenses in groups. Group balances can be settled and exported as a PDF report.',
+    details: 'After logging in with email or Google, users see a dashboard with today, monthly and yearly views, an income versus expense chart and their recent transactions. They can add an expense or income with a category, date and time, account, notes and a receipt. Users can also create groups with members to share expenses. Each group shows the total spend, who owes whom, and recent activity, and users can settle up and export the group report as a PDF to download or share. The profile screen has monthly budget limits, saved reports and a light or dark theme.',
+    features: [
+      'Splash screen and login with email or Google',
+      'Home dashboard with today, monthly and yearly views',
+      'Income versus expense chart and recent transactions',
+      'Add an expense or income with category, date and time, account and notes',
+      'Attach a receipt to a transaction',
+      'Create groups with members to share expenses',
+      'Group balance showing who owes whom, with settle up',
+      'Export a group report as a PDF to download or share',
+      'Monthly budget and limits',
+      'Light and dark theme',
+    ],
+    tech: [],
+  },
+  {
+    title: 'Contacts Manager App',
+    type: 'Company project',
+    images: ['Images/contacts-1.png', 'Images/contacts-2.png', 'Images/contacts-3.png'],
+    summary: 'Users save and manage their contacts with photos, search, favorites and recent calls. Contacts can be added, edited and deleted, and the app has light and dark themes.',
+    details: 'The app opens on a contacts list sorted alphabetically, with a search bar and a row of favorites for quick access. Users can add a new contact with a photo, name, phone number, email, company and group, and later edit or delete it. Each contact has a details page with quick actions to call, message, video call or email. There are separate screens for favorites and for recent calls, with a filter for missed calls. The settings screen lets users change the theme between system, light and dark, choose how contacts are sorted, and import or export contacts.',
+    features: [
+      'Contacts list sorted alphabetically with search',
+      'Quick access row of favorite contacts',
+      'Add a new contact with photo, name, phone, email, company and group',
+      'Edit or delete a contact',
+      'Contact details with call, message, video and email actions',
+      'Favorites screen',
+      'Recent calls screen with an all and missed filter',
+      'Import and export contacts',
+      'Block list',
+      'System, light and dark theme',
+    ],
+    tech: [],
+  },
+];
+
+// Demo websites (WordPress). Khali hoy tyare section chhupai jay chhe.
+// Navo demo umervo hoy to ek navo { ... }, block umero.
+const demos = [
+  // {
+  //   title: 'Jewellery Website',
+  //   images: ['Images/jewellery-1.png', 'Images/jewellery-2.png'],
+  //   summary: '2-3 line ni nani description',
+  //   details: 'Puri description (popup ma dekhase)',
+  //   pages: ['Home page', 'Collections page', 'Contact page'],
+  //   tech: ['WordPress'],
+  // },
 ];
 
 /* ---------- Common elements ---------- */
@@ -148,24 +238,6 @@ function renderServices() {
     </div>`).join('');
 }
 
-renderSkills();
-renderServices();
-
-function renderContacts() {
-  const box = document.getElementById('contact-list');
-  if (!box) return;
-  box.innerHTML = contacts.map((c) => `
-    <div class="contact-item">
-      <div class="contact-icon">${c.icon}</div>
-      <div>
-        <span class="contact-label">${c.label}</span>
-        ${c.href
-          ? `<a class="contact-value" href="${c.href}">${c.value}</a>`
-          : `<p class="contact-value">${c.value}</p>`}
-      </div>
-    </div>`).join('');
-}
-
 function renderExperience() {
   const box = document.getElementById('exp-grid');
   if (!box) return;
@@ -191,18 +263,60 @@ function renderExperience() {
   }).join('');
 }
 
-renderExperience();
+function renderContacts() {
+  const box = document.getElementById('contact-list');
+  if (!box) return;
+  box.innerHTML = contacts.map((c) => `
+    <div class="contact-item">
+      <div class="contact-icon">${c.icon}</div>
+      <div>
+        <span class="contact-label">${c.label}</span>
+        ${c.href
+          ? `<a class="contact-value" href="${c.href}">${c.value}</a>`
+          : `<p class="contact-value">${c.value}</p>`}
+      </div>
+    </div>`).join('');
+}
 
-/* ---------- PROJECTS (cards + popup) ---------- */
-const ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>';
-const ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+// "Choose Service" dropdown services array mathi aapoaap bharase
+function fillServiceOptions() {
+  const sel = document.getElementById('serviceSelect');
+  if (!sel) return;
+  sel.innerHTML =
+    '<option value="" selected disabled>Choose Service</option>' +
+    services.map((s) => `<option value="${s.title}">${s.title}</option>`).join('') +
+    '<option value="Other">Other</option>';
+}
+
+renderSkills();
+renderServices();
+renderExperience();
+renderContacts();
+fillServiceOptions();
+
+/* ---------- 3. PROJECTS (featured card + list + popup) ---------- */
+const ARROW_L  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>';
+const ARROW_R  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 const ARROW_UR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
-function sliderHTML(images, alt) {
+const ROTATE = true;   // true: moto card list na end ma jay. false: list nu order fixed rahe.
+
+// List na nana icon (project order pramane). Navo project umero to icon aapoaap cycle thase.
+const THUMBS = [
+  { bg: '#EAEFFF', fg: '#5468ff', path: '<path d="M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/>' },
+  { bg: '#EEEDFE', fg: '#534AB7', path: '<path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14zM3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
+  { bg: '#E1F5EE', fg: '#0F6E56', path: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2M15 7a2 2 0 0 1 2 2M15 3a6 6 0 0 1 6 6"/>' },
+  { bg: '#FAEEDA', fg: '#854F0B', path: '<path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4z"/>' },
+  { bg: '#FBEAF0', fg: '#993556', path: '<path d="M20 6v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2zM10 16h4M4 8h3M4 12h3M4 16h3"/><circle cx="12" cy="10" r="2"/>' },
+];
+
+let order = projects.map((_, i) => i);   // order[0] = moto card, baki = list
+
+function sliderHTML(images, alt, kind = 'illustrative design') {
   const many = images.length > 1;
   return `
     <div class="slider">
-      <div class="slides">${images.map((src) => `<img src="${src}" alt="${alt} (illustrative design)" loading="lazy">`).join('')}</div>
+      <div class="slides">${images.map((src) => `<img src="${src}" alt="${alt} (${kind})" loading="lazy">`).join('')}</div>
       ${many ? `
         <button class="s-btn prev" type="button" aria-label="Previous image">${ARROW_L}</button>
         <button class="s-btn next" type="button" aria-label="Next image">${ARROW_R}</button>
@@ -228,43 +342,96 @@ function bindSliders(root) {
   });
 }
 
-function renderProjects() {
+function mainCardHTML(idx) {
+  const p = projects[idx];
+  return `
+    ${sliderHTML(p.images, p.title)}
+    <div class="work-body">
+      <div class="tags"><span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span></div>
+      <h3>${p.title}</h3>
+      <p class="sum">${p.summary}</p>
+      <button class="more-btn" type="button" data-list="projects" data-open="${idx}">Read more ${ARROW_UR}</button>
+    </div>`;
+}
+
+function listItemHTML(idx) {
+  const p = projects[idx];
+  const t = THUMBS[idx % THUMBS.length];
+  return `
+    <button class="fp-item" type="button" data-pick="${idx}" aria-label="Show ${p.title}">
+      <span class="fp-thumb" style="background:${t.bg};color:${t.fg}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.path}</svg></span>
+      <span class="fp-text"><b>${p.title}</b><small>${p.type}</small></span>
+      <span class="fp-chev">${ARROW_R}</span>
+    </button>`;
+}
+
+function renderProjects(animate = false) {
   const box = document.getElementById('work-grid');
-  if (!box) return;
-  box.innerHTML = projects.map((p, idx) => `
-    <article class="work-card">
-      ${sliderHTML(p.images, p.title)}
+  if (!box || !projects.length) return;
+  box.className = 'fp-grid';
+  const [first, ...rest] = order;
+  box.innerHTML = `
+    <article class="work-card fp-main${animate ? ' anim' : ''}">${mainCardHTML(first)}</article>
+    <div class="fp-list">${rest.map(listItemHTML).join('')}</div>`;
+  bindSliders(box);
+}
+
+function pickProject(idx) {
+  const old = order[0];
+  if (ROTATE) order = [idx, ...order.slice(1).filter((i) => i !== idx), old];
+  else        order = [idx, ...projects.map((_, i) => i).filter((i) => i !== idx)];
+  renderProjects(true);
+}
+
+function renderDemos() {
+  const sec = document.getElementById('websites');
+  const box = document.getElementById('demo-grid');
+  if (!sec || !box) return;
+  if (!demos.length) { sec.style.display = 'none'; return; }   // data na hoy to section chhupavo
+
+  box.innerHTML = demos.map((d, idx) => `
+    <article class="work-card demo-card">
+      ${sliderHTML(d.images, d.title, 'screenshot')}
       <div class="work-body">
-        <div class="tags"><span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span></div>
-        <h3>${p.title}</h3>
-        <p class="sum">${p.summary}</p>
-        <button class="more-btn" type="button" data-open="${idx}">Read more ${ARROW_UR}</button>
+        <div class="tags"><span class="tag demo">Demo, not hosted</span></div>
+        <h3>${d.title}</h3>
+        <p class="sum">${d.summary}</p>
+        <button class="more-btn" type="button" data-list="demos" data-open="${idx}">Read more ${ARROW_UR}</button>
       </div>
     </article>`).join('');
   bindSliders(box);
 }
-renderProjects();
 
-/* ---------- POPUP ---------- */
+renderProjects();
+renderDemos();
+
+/* Popup (projects ane demos banne mate) */
 const modal = document.getElementById('modal');
 const modalBody = document.getElementById('modal-body');
 let lastFocus = null;
 
-function openProject(idx) {
-  const p = projects[idx];
+function openItem(p, isDemo) {
   if (!p || !modal) return;
   lastFocus = document.activeElement;
 
+  const list = isDemo ? p.pages : p.features;
+  const heading = isDemo ? 'Pages' : 'Features';
+  const tags = isDemo
+    ? '<span class="tag demo">Demo, not hosted</span>'
+    : `<span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span>`;
+  const note = isDemo
+    ? 'This is a demo website I built with WordPress on my own computer. It is not hosted online, so these are screenshots.'
+    : 'The screens are illustrations I designed to show these features. They are not screenshots of the live or real app.';
+
   modalBody.innerHTML = `
-    ${sliderHTML(p.images, p.title)}
+    ${sliderHTML(p.images, p.title, isDemo ? 'screenshot' : 'illustrative design')}
     <div class="modal-content">
-      <div class="tags"><span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span></div>
+      <div class="tags">${tags}</div>
       <h3 id="modalTitle">${p.title}</h3>
       <p class="modal-desc">${p.details}</p>
-      <h4>Features</h4>
-      <ul class="features">${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+      ${list && list.length ? `<h4>${heading}</h4><ul class="features">${list.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
       ${p.tech && p.tech.length ? `<h4>Technology</h4><div class="chips">${p.tech.map((t) => `<span class="chip">${t}</span>`).join('')}</div>` : ''}
-      <p class="modal-note">The screens are illustrations I designed to show these features. They are not screenshots of the live or real app.</p>
+      <p class="modal-note">${note}</p>
     </div>`;
   bindSliders(modalBody);
 
@@ -282,34 +449,24 @@ function closeProject() {
 }
 
 document.addEventListener('click', (e) => {
+  const pick = e.target.closest('[data-pick]');
+  if (pick) pickProject(Number(pick.dataset.pick));
+
   const open = e.target.closest('[data-open]');
-  if (open) openProject(Number(open.dataset.open));
+  if (open) {
+    const isDemo = open.dataset.list === 'demos';
+    openItem((isDemo ? demos : projects)[Number(open.dataset.open)], isDemo);
+  }
+
   if (e.target.closest('[data-close]')) closeProject();
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal.classList.contains('open')) closeProject();
+  if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeProject();
 });
 
-// "Choose Service" dropdown services array mathi aapoaap bharase
-function fillServiceOptions() {
-  const sel = document.getElementById('serviceSelect');
-  if (!sel) return;
-  sel.innerHTML =
-    '<option value="" selected disabled>Choose Service</option>' +
-    services.map((s) => `<option value="${s.title}">${s.title}</option>`).join('') +
-    '<option value="Other">Other</option>';
-}
-
-renderContacts();
-fillServiceOptions();
-
-/* ---------- 3. HEADER ----------
-   Upar: transparent
-   Niche scroll: upar sarki ne chhupay
-   Upar scroll: white bg + shadow sathe niche slide thai ne aave
-   Ekdum upar pachha: pachho transparent                           */
-
+/* ---------- 4. HEADER ----------
+   Upar: transparent. Scroll karo to white bg + shadow. Header hamesha dekhase. */
 function updateHeader() {
   if (!header) return;
   header.classList.toggle('scrolled', window.scrollY > 60);
@@ -323,7 +480,7 @@ setHeaderSpace();
 window.addEventListener('load', setHeaderSpace);
 window.addEventListener('resize', setHeaderSpace);
 
-/* ---------- 4. SMOOTH SCROLL (mouse wheel) ---------- */
+/* ---------- 5. SMOOTH SCROLL (mouse wheel) ---------- */
 let current = window.scrollY, target = current, animating = false;
 const EASE = 0.1;   // 0.05 = vadhare dhimu, 0.15 = jhadapi
 
@@ -343,7 +500,7 @@ function smoothTo(y) {
 
 window.addEventListener('wheel', (e) => {
   if (document.body.classList.contains('modal-open')) return;   // popup khulyu hoy tyare normal scroll
-  if (e.ctrlKey) return;                         // zoom ne na rokvu
+  if (e.ctrlKey) return;                                        // zoom ne na rokvu
   e.preventDefault();
   const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
   smoothTo(target + delta);
@@ -360,10 +517,10 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   });
 });
 
-/* ---------- 5. BACK TO TOP ---------- */
+// Back to top
 if (toTop) toTop.addEventListener('click', () => smoothTo(0));
 
-/* ---------- Scroll event (header + to-top) ---------- */
+// Scroll event (header + to-top)
 window.addEventListener('scroll', () => {
   if (!animating) { current = window.scrollY; target = current; }   // scrollbar drag sync
   updateHeader();
@@ -442,10 +599,9 @@ if (cursor) {
   document.addEventListener('mouseover', (e) => {
     cursor.classList.toggle('hover', !!e.target.closest('a, button'));
   });
+}
 
-
-  /* contact form */
-/* ---------- CONTACT FORM (Web3Forms) ---------- */
+/* ---------- 9. CONTACT FORM (Web3Forms) ---------- */
 const form    = document.getElementById('contactForm');
 const status  = document.getElementById('formStatus');
 const sendBtn = document.getElementById('sendBtn');
@@ -501,8 +657,7 @@ if (form) {
   );
 }
 
-
-/* ---------- BADGE: scroll direction pramane animation ----------
+/* ---------- 10. BADGE: scroll direction pramane animation ----------
    Niche scroll: badge smooth niche jay ane ubho rahe.
    Upar scroll: badge smooth upar jay ane ubho rahe.            */
 const badge = document.querySelector('.badge');
@@ -519,6 +674,4 @@ if (badge) {
     badge.style.setProperty('--by', (y > lastBadgeY ? DOWN : UP) + 'px');
     lastBadgeY = y;
   }, { passive: true });
-}
-  
 }
