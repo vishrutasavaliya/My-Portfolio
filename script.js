@@ -338,17 +338,21 @@ function bindSliders(root) {
     const n = slides.children.length;
     let i = 0;
 
-    const go = (k) => {
-      i = (k + n) % n;
-      slides.style.transform = `translateX(-${i * 100}%)`;
-      dots.forEach((d, j) => d.classList.toggle('on', j === i));
-    };
-
     const prev = sl.querySelector('.prev');
     const next = sl.querySelector('.next');
+
+    const go = (k) => {
+      i = Math.max(0, Math.min(n - 1, k));      // loop nahi: pehla ane chhela par ubho rahe
+      slides.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === n - 1;
+    };
+
     if (prev) prev.addEventListener('click', () => go(i - 1));
     if (next) next.addEventListener('click', () => go(i + 1));
     dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    go(0);
 
     if (n < 2) return;
 
@@ -376,114 +380,52 @@ function bindSliders(root) {
   });
 }
 
-function mainCardHTML(idx) {
+function projectPanelHTML(idx) {
   const p = projects[idx];
+  const top = (p.features || []).slice(0, 4);   // fakt pehla 4 features dekhase, baki popup ma
   return `
-    ${sliderHTML(p.images, p.title)}
-    <div class="work-body">
+    <div class="ps-media">${sliderHTML(p.images, p.title)}</div>
+    <div class="ps-info">
       <div class="tags"><span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span></div>
       <h3>${p.title}</h3>
       <p class="sum">${p.summary}</p>
+      ${top.length ? `<h4>Highlights</h4><ul class="features">${top.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
       <button class="more-btn" type="button" data-list="projects" data-open="${idx}">Read more ${ARROW_UR}</button>
     </div>`;
-}
-
-function carouselHTML() {
-  return `
-    <div class="pcz">
-      <div class="pcz-viewport">
-        <div class="pcz-track">${projects.map((_, i) =>
-          `<article class="work-card pcz-card" data-card="${i}">${mainCardHTML(i)}</article>`).join('')}</div>
-      </div>
-      <button class="pcz-arrow prev" type="button" aria-label="Previous project">${ARROW_L}</button>
-      <div class="pcz-dots">${projects.map((p, i) =>
-        `<button type="button" class="pcz-dot" aria-label="Show ${p.title}"></button>`).join('')}</div>
-      <button class="pcz-arrow next" type="button" aria-label="Next project">${ARROW_R}</button>
-    </div>`;
-}
-
-function bindProjectCarousel(root) {
-  const wrap = root.querySelector('.pcz');
-  if (!wrap) return;
-  const view  = wrap.querySelector('.pcz-viewport');
-  const track = wrap.querySelector('.pcz-track');
-  const cards = [...track.children];
-  const dots  = wrap.querySelectorAll('.pcz-dot');
-  const prev  = wrap.querySelector('.pcz-arrow.prev');
-  const next  = wrap.querySelector('.pcz-arrow.next');
-  const n = cards.length;
-  let i = 0;
-
-  // active card ne viewport na center ma lavo
-  const place = (extra = 0) => {
-    const c = cards[i];
-    const x = view.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
-    track.style.transform = `translateX(${x + extra}px)`;
-  };
-
-  const go = (k) => {
-    i = Math.max(0, Math.min(n - 1, k));
-    cards.forEach((c, j) => {
-      c.classList.toggle('active', j === i);
-      c.querySelectorAll('button').forEach((b) => { b.tabIndex = j === i ? 0 : -1; });
-    });
-    dots.forEach((d, j) => d.classList.toggle('on', j === i));
-    prev.disabled = i === 0;
-    next.disabled = i === n - 1;
-    place();
-  };
-
-  prev.addEventListener('click', () => go(i - 1));
-  next.addEventListener('click', () => go(i + 1));
-  dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
-  window.addEventListener('resize', () => place());
-
-  // Swipe / drag (active card na image par swipe karo to image badlay, baki jagya e project badlay)
-  let startX = 0, dx = 0, dragging = false, moved = false;
-
-  view.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (e.target.closest('.pcz-card.active .slider-view')) return;
-    dragging = true; moved = false; startX = e.clientX; dx = 0;
-  });
-  window.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    dx = e.clientX - startX;
-    if (Math.abs(dx) > 6) {
-      moved = true;
-      track.style.transition = 'none';
-      place(dx);
-    }
-  });
-  const end = () => {
-    if (!dragging) return;
-    dragging = false;
-    track.style.transition = '';
-    if (moved && Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1); else go(i);
-  };
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
-
-  // Side card par click: e card center ma aave. Drag pachhi aavelo click ignore.
-  view.addEventListener('click', (e) => {
-    if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; return; }
-    const card = e.target.closest('.pcz-card');
-    if (card && !card.classList.contains('active')) go(cards.indexOf(card));
-  }, true);
-
-  track.style.transition = 'none';   // pehli var animation vagar goth-vo
-  go(0);
-  track.offsetWidth;
-  track.style.transition = '';
 }
 
 function renderProjects() {
   const box = document.getElementById('work-grid');
   if (!box || !projects.length) return;
-  box.className = 'pcz-wrap';
-  box.innerHTML = carouselHTML();
-  bindSliders(box);
-  bindProjectCarousel(box);
+  box.className = 'ps';
+  box.innerHTML = `
+    <div class="ps-tabs" role="tablist" aria-label="Projects">${projects.map((p, i) =>
+      `<button type="button" class="ps-tab" role="tab" aria-selected="false"><span class="ps-num">${String(i + 1).padStart(2, '0')}</span><span>${p.title}</span></button>`
+      + (i === 2 && projects.length > 3 ? '<span class="ps-break" aria-hidden="true"></span>' : '')).join('')}</div>
+    <article class="work-card ps-panel" role="tabpanel"></article>`;
+
+  const tabsEl = box.querySelector('.ps-tabs');
+  const panel  = box.querySelector('.ps-panel');
+  const tabs   = [...tabsEl.querySelectorAll('.ps-tab')];
+
+  const show = (idx, animate) => {
+    tabs.forEach((t, j) => {
+      t.classList.toggle('on', j === idx);
+      t.setAttribute('aria-selected', j === idx);
+    });
+    panel.innerHTML = projectPanelHTML(idx);
+    bindSliders(panel);
+    panel.classList.remove('anim');
+    if (animate) { void panel.offsetWidth; panel.classList.add('anim'); }
+  };
+
+  tabs.forEach((t, j) => t.addEventListener('click', () => {
+    show(j, true);
+    // mobile ma tab list scroll thay to selected tab vachche aave
+    tabsEl.scrollTo({ left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  }));
+
+  show(0, false);
 }
 
 function renderDemos() {
