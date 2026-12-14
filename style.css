@@ -380,7 +380,10 @@ select.field {
 }
 .dot::after { content: ""; position: absolute; inset: -10px -4px; }   /* tap area moti */
 .dot.on { width: 24px; background: var(--primary); }
+.demo-card .slider { --slide-ratio: 16 / 9; }
 .demo-card .slides img { object-fit: cover; object-position: top; }
+#modal-body.is-demo .slider { --slide-ratio: 16 / 9; }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
 
 /* Card text */
 .work-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
@@ -446,6 +449,7 @@ select.field {
   .ps-tabs::-webkit-scrollbar { display: none; }
   .ps-break { display: none; }
   .ps-tab { flex: none; white-space: nowrap; scroll-snap-align: center; }
+  .ps-tab.on { box-shadow: none; }
 
   .ps-panel { grid-template-columns: minmax(0, 1fr); }
   .ps-media { padding: 14px; }
@@ -617,6 +621,7 @@ body.modal-open { overflow: hidden; }
   .badge { left: -36px; top: 38%; width: 80px; height: 108px; border-radius: 40px; }
 
   .section { padding: 50px 20px; }
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
   .section-head { margin-bottom: 36px; }
   .exp-grid { grid-template-columns: 1fr; }
 }

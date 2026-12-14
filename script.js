@@ -92,21 +92,20 @@ const experiences = [
 // tech: [] khali hoy to chips nahi dekhay.
 const projects = [
   {
-    title: 'Online Course App',
-    type: 'Company project',
-    images: ['Images/course-1.png', 'Images/course-2.png', 'Images/course-3.png'],
-    summary: 'Learners pick a technology, such as Flutter basics or Android, and watch lessons in a video player with PDF notes. Videos and PDFs unlock after purchase.',
-    details: 'Learners browse courses grouped by technology, such as Flutter basics, Android and more. Each course opens on a page with a video player at the top, where the first lesson plays by default, and the course parts listed below. Every part can be expanded or collapsed with an arrow and has a YouTube link and a PDF to download. After purchase, tapping a link changes the video in the player. Without a purchase, the app asks the learner to buy first.',
+    title: 'One-to-One Video Call and Chat App',
+    type: 'Client project',
+    images: ['Images/call-1.png', 'Images/call-2.png', 'Images/call-3.png'],
+    summary: 'Users log in with a mobile number and OTP, Google or email, browse people from different countries, and start one-to-one chats or video calls. Calls use coins that users can buy.',
+    details: 'The app opens with a splash screen and a login page where users can sign in with a mobile number and OTP, with Google or with email. The discover screen shows people who can be filtered by country, and each person has a profile with an about section, interests and languages. From there a user can start a chat or a one-to-one video call. During a call the screen shows a timer and the coin rate per minute. Users have their own profile with a coin balance, a favorites list, and a screen to buy coin packs.',
     features: [
-      'Courses grouped by technology: Flutter basics, Android and more',
-      'Course page with a video player, first lesson plays by default',
-      'Lesson parts that expand and collapse with an up and down arrow',
-      'Each part has a YouTube video link and a PDF download',
-      'Tapping a link changes the video in the player after purchase',
-      'Bottom button shows Play or Buy with the price',
-      'If not purchased, the app asks the user to buy first',
-      'Login is needed to buy',
-      'Settings page with light and dark theme',
+      'Splash screen and login with mobile number and OTP, Google or email',
+      'Discover people, with a filter by country',
+      'Profile details with about, interests and languages',
+      'Chat with other users',
+      'One-to-one video call with a call timer and coin rate per minute',
+      'Own profile with coin balance, followers and following',
+      'Favorite people list',
+      'Buy coins with coin packs',
     ],
     tech: [],
   },
@@ -127,24 +126,6 @@ const projects = [
     tech: [],
   },
   {
-    title: 'One-to-One Video Call and Chat App',
-    type: 'Client project',
-    images: ['Images/call-1.png', 'Images/call-2.png', 'Images/call-3.png'],
-    summary: 'Users log in with a mobile number and OTP, Google or email, browse people from different countries, and start one-to-one chats or video calls. Calls use coins that users can buy.',
-    details: 'The app opens with a splash screen and a login page where users can sign in with a mobile number and OTP, with Google or with email. The discover screen shows people who can be filtered by country, and each person has a profile with an about section, interests and languages. From there a user can start a chat or a one-to-one video call. During a call the screen shows a timer and the coin rate per minute. Users have their own profile with a coin balance, a favorites list, and a screen to buy coin packs.',
-    features: [
-      'Splash screen and login with mobile number and OTP, Google or email',
-      'Discover people, with a filter by country',
-      'Profile details with about, interests and languages',
-      'Chat with other users',
-      'One-to-one video call with a call timer and coin rate per minute',
-      'Own profile with coin balance, followers and following',
-      'Favorite people list',
-      'Buy coins with coin packs',
-    ],
-    tech: [],
-  },
-  {
     title: 'Expense Manager App',
     type: 'Company project',
     images: ['Images/expense-1.png', 'Images/expense-2.png', 'Images/expense-3.png'],
@@ -161,6 +142,25 @@ const projects = [
       'Export a group report as a PDF to download or share',
       'Monthly budget and limits',
       'Light and dark theme',
+    ],
+    tech: [],
+  },
+  {
+    title: 'Online Course App',
+    type: 'Company project',
+    images: ['Images/course-1.png', 'Images/course-2.png', 'Images/course-3.png'],
+    summary: 'Learners pick a technology, such as Flutter basics or Android, and watch lessons in a video player with PDF notes. Videos and PDFs unlock after purchase.',
+    details: 'Learners browse courses grouped by technology, such as Flutter basics, Android and more. Each course opens on a page with a video player at the top, where the first lesson plays by default, and the course parts listed below. Every part can be expanded or collapsed with an arrow and has a YouTube link and a PDF to download. After purchase, tapping a link changes the video in the player. Without a purchase, the app asks the learner to buy first.',
+    features: [
+      'Courses grouped by technology: Flutter basics, Android and more',
+      'Course page with a video player, first lesson plays by default',
+      'Lesson parts that expand and collapse with an up and down arrow',
+      'Each part has a YouTube video link and a PDF download',
+      'Tapping a link changes the video in the player after purchase',
+      'Bottom button shows Play or Buy with the price',
+      'If not purchased, the app asks the user to buy first',
+      'Login is needed to buy',
+      'Settings page with light and dark theme',
     ],
     tech: [],
   },
@@ -189,14 +189,38 @@ const projects = [
 // Demo websites (WordPress). Khali hoy tyare section chhupai jay chhe.
 // Navo demo umervo hoy to ek navo { ... }, block umero.
 const demos = [
-  // {
-  //   title: 'Jewellery Website',
-  //   images: ['Images/jewellery-1.png', 'Images/jewellery-2.png'],
-  //   summary: '2-3 line ni nani description',
-  //   details: 'Puri description (popup ma dekhase)',
-  //   pages: ['Home page', 'Collections page', 'Contact page'],
-  //   tech: ['WordPress'],
-  // },
+  {
+    title: 'Luxury Jewellery Website',
+    images: ['Images/jewellery-site.webp'],
+    summary: 'A luxury diamond jewellery website that shows rings, necklaces and bracelets in clean collection pages. Visitors can only view the designs and send an inquiry, there is no buying.',
+    details: 'This is a catalogue style website for a luxury diamond jewellery brand. The home page opens with a full width banner image and the heading Luxury Diamond Pieces. Below it, the jewellery is grouped into collections such as Rings, Necklaces, Bracelets and Jewellery in Motion. Each collection has a short description and a row of product photos on a dark background, so the diamonds stand out. There is no cart or online payment. Visitors only browse the designs and send an inquiry about a piece they like. The layout is responsive, so on mobile the collections turn into a simple two column grid with a menu and search.',
+    pages: [
+      'Home page with a full width banner',
+      'Rings and Collections',
+      'Necklaces and Collections',
+      'Bracelets',
+      'Jewellery in Motion',
+      'View only collections, no cart or buying',
+      'Inquiry option for any piece',
+      'Responsive web and mobile layout',
+    ],
+    tech: ['WordPress'],
+  },
+  {
+    title: 'Portfolio Website',
+    images: ['Images/portfolio-site.webp'],
+    summary: 'A clean personal portfolio website with a hero section, about and skills, a services grid and a testimonials slider. It works well on phone, tablet and desktop.',
+    details: 'This is a personal portfolio website. It opens with a hero section that has a greeting, a short intro, a call to action button and a profile photo. The about section shows key numbers, such as completed projects and happy clients, along with skill bars. The services section lists the work in a neat card grid, and a testimonials slider with arrows shows what clients say. The navigation bar links to all the main pages, and the layout adapts to mobile, tablet and desktop screens.',
+    pages: [
+      'Hero with intro and a call to action button',
+      'About with key numbers and skill bars',
+      'Services in a card grid',
+      'Testimonials slider with arrows',
+      'Navigation bar with menu links',
+      'Responsive on phone, tablet and desktop',
+    ],
+    tech: ['WordPress'],
+  },
 ];
 
 /* ---------- Common elements ---------- */
@@ -436,7 +460,7 @@ function renderDemos() {
 
   box.innerHTML = demos.map((d, idx) => `
     <article class="work-card demo-card">
-      ${sliderHTML(d.images, d.title, 'screenshot')}
+      ${sliderHTML(d.images, d.title, 'preview')}
       <div class="work-body">
         <div class="tags"><span class="tag demo">Demo, not hosted</span></div>
         <h3>${d.title}</h3>
@@ -460,16 +484,16 @@ function openItem(p, isDemo) {
   lastFocus = document.activeElement;
 
   const list = isDemo ? p.pages : p.features;
-  const heading = isDemo ? 'Pages' : 'Features';
+  const heading = isDemo ? 'Sections' : 'Features';
   const tags = isDemo
     ? '<span class="tag demo">Demo, not hosted</span>'
     : `<span class="tag">${p.type}</span><span class="tag soft">Illustrative design</span>`;
   const note = isDemo
-    ? 'This is a demo website I built with WordPress on my own computer. It is not hosted online, so these are screenshots.'
+    ? 'This is a demo website I built. It is not hosted online, so there is no live link. The image shows a preview of the web and mobile views.'
     : 'The screens are illustrations I designed to show these features. They are not screenshots of the live or real app.';
 
   modalBody.innerHTML = `
-    ${sliderHTML(p.images, p.title, isDemo ? 'screenshot' : 'illustrative design')}
+    ${sliderHTML(p.images, p.title, isDemo ? 'preview' : 'illustrative design')}
     <div class="modal-content">
       <div class="tags">${tags}</div>
       <h3 id="modalTitle">${p.title}</h3>
@@ -478,6 +502,7 @@ function openItem(p, isDemo) {
       ${p.tech && p.tech.length ? `<h4>Technology</h4><div class="chips">${p.tech.map((t) => `<span class="chip">${t}</span>`).join('')}</div>` : ''}
       <p class="modal-note">${note}</p>
     </div>`;
+  modalBody.classList.toggle('is-demo', !!isDemo);
   bindSliders(modalBody);
 
   modal.classList.add('open');
