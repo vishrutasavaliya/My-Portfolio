@@ -3,7 +3,7 @@
    1. DATA (skills, services, contacts, experiences, projects, demos)
    2. Cards banavo
    3. Projects (featured card + list + popup)
-   4. Header
+   4. Header + Mobile menu
    5. Smooth scroll
    6. Text animation
    7. Progress bars
@@ -329,9 +329,9 @@ function sliderHTML(images, alt, kind = 'illustrative design') {
 
 function bindSliders(root) {
   root.querySelectorAll('.slider').forEach((sl) => {
-    const view  = sl.querySelector('.slider-view');
+    const view   = sl.querySelector('.slider-view');
     const slides = sl.querySelector('.slides');
-    const dots  = sl.querySelectorAll('.dot');
+    const dots   = sl.querySelectorAll('.dot');
     const n = slides.children.length;
     let i = 0;
 
@@ -520,6 +520,7 @@ function setMenu(open) {
   menuBtn.setAttribute('aria-expanded', open);
   menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
+
 if (menuBtn && navLinks) {
   menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
   navLinks.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
@@ -527,7 +528,6 @@ if (menuBtn && navLinks) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   window.addEventListener('resize', () => { if (window.innerWidth > 860) setMenu(false); });
 }
-
 
 /* ---------- 5. SMOOTH SCROLL (mouse wheel) ---------- */
 let current = window.scrollY, target = current, animating = false;
