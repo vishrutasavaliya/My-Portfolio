@@ -218,8 +218,10 @@ function renderSkills() {
           <h3>${s.name}</h3>
         </div>
         <p>${s.text}</p>
-        <div class="skill-percent">${p}%</div>
-        <div class="bar"><span data-percent="${p}"></span></div>
+        <div class="skill-meter">
+          <div class="bar"><span data-percent="${p}"></span></div>
+          <span class="skill-percent">${p}%</span>
+        </div>
       </div>`;
   }).join('');
 }
@@ -288,29 +290,30 @@ function fillServiceOptions() {
     '<option value="Other">Other</option>';
 }
 
+function renderFooter() {
+  const yr = document.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  const sv = document.getElementById('footer-services');
+  if (sv) sv.innerHTML = services.map((s) => `<li><a href="#services">${s.title}</a></li>`).join('');
+
+  const ct = document.getElementById('footer-contact');
+  if (ct) ct.innerHTML = contacts.filter((c) => c.href)
+    .map((c) => `<li><a href="${c.href}">${c.value}</a></li>`).join('');
+}
+
 renderSkills();
 renderServices();
 renderExperience();
 renderContacts();
 fillServiceOptions();
+renderFooter();
 
 /* ---------- 3. PROJECTS (featured card + list + popup) ---------- */
 const ARROW_L  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>';
 const ARROW_R  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 const ARROW_UR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
-const ROTATE = true;   // true: moto card list na end ma jay. false: list nu order fixed rahe.
-
-// List na nana icon (project order pramane). Navo project umero to icon aapoaap cycle thase.
-const THUMBS = [
-  { bg: '#EAEFFF', fg: '#5468ff', path: '<path d="M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/>' },
-  { bg: '#EEEDFE', fg: '#534AB7', path: '<path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14zM3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
-  { bg: '#E1F5EE', fg: '#0F6E56', path: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2M15 7a2 2 0 0 1 2 2M15 3a6 6 0 0 1 6 6"/>' },
-  { bg: '#FAEEDA', fg: '#854F0B', path: '<path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4z"/>' },
-  { bg: '#FBEAF0', fg: '#993556', path: '<path d="M20 6v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2zM10 16h4M4 8h3M4 12h3M4 16h3"/><circle cx="12" cy="10" r="2"/>' },
-];
-
-let order = projects.map((_, i) => i);   // order[0] = moto card, baki = list
 
 function sliderHTML(images, alt, kind = 'illustrative design') {
   const many = images.length > 1;
@@ -385,72 +388,102 @@ function mainCardHTML(idx) {
     </div>`;
 }
 
-function listItemHTML(idx) {
-  const p = projects[idx];
-  const t = THUMBS[idx % THUMBS.length];
-  return `
-    <button class="fp-item" type="button" data-pick="${idx}" aria-label="Show ${p.title}">
-      <span class="fp-thumb" style="background:${t.bg};color:${t.fg}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.path}</svg></span>
-      <span class="fp-text"><b>${p.title}</b><small>${p.type}</small></span>
-      <span class="fp-chev">${ARROW_R}</span>
-    </button>`;
-}
-
 function carouselHTML() {
   return `
-    <div class="pc">
-      <div class="pc-track">${projects.map((_, i) =>
-        `<article class="work-card pc-card">${mainCardHTML(i)}</article>`).join('')}</div>
-      <div class="pc-dots">${projects.map((p, i) =>
-        `<button type="button" class="pc-dot${i === 0 ? ' on' : ''}" aria-label="Show ${p.title}"></button>`).join('')}</div>
+    <div class="pcz">
+      <div class="pcz-viewport">
+        <div class="pcz-track">${projects.map((_, i) =>
+          `<article class="work-card pcz-card" data-card="${i}">${mainCardHTML(i)}</article>`).join('')}</div>
+      </div>
+      <button class="pcz-arrow prev" type="button" aria-label="Previous project">${ARROW_L}</button>
+      <div class="pcz-dots">${projects.map((p, i) =>
+        `<button type="button" class="pcz-dot" aria-label="Show ${p.title}"></button>`).join('')}</div>
+      <button class="pcz-arrow next" type="button" aria-label="Next project">${ARROW_R}</button>
     </div>`;
 }
 
-function bindCarousel(root) {
-  const track = root.querySelector('.pc-track');
-  if (!track) return;
+function bindProjectCarousel(root) {
+  const wrap = root.querySelector('.pcz');
+  if (!wrap) return;
+  const view  = wrap.querySelector('.pcz-viewport');
+  const track = wrap.querySelector('.pcz-track');
   const cards = [...track.children];
-  const dots  = root.querySelectorAll('.pc-dot');
+  const dots  = wrap.querySelectorAll('.pcz-dot');
+  const prev  = wrap.querySelector('.pcz-arrow.prev');
+  const next  = wrap.querySelector('.pcz-arrow.next');
+  const n = cards.length;
+  let i = 0;
 
-  const activeIndex = () => {
-    const mid = track.scrollLeft + track.clientWidth / 2;
-    let best = 0, min = Infinity;
-    cards.forEach((c, i) => {
-      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-      if (d < min) { min = d; best = i; }
-    });
-    return best;
+  // active card ne viewport na center ma lavo
+  const place = (extra = 0) => {
+    const c = cards[i];
+    const x = view.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
+    track.style.transform = `translateX(${x + extra}px)`;
   };
 
-  track.addEventListener('scroll', () => {
-    const a = activeIndex();
-    dots.forEach((d, i) => d.classList.toggle('on', i === a));
-  }, { passive: true });
+  const go = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    cards.forEach((c, j) => {
+      c.classList.toggle('active', j === i);
+      c.querySelectorAll('button').forEach((b) => { b.tabIndex = j === i ? 0 : -1; });
+    });
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    prev.disabled = i === 0;
+    next.disabled = i === n - 1;
+    place();
+  };
 
-  dots.forEach((d, i) => d.addEventListener('click', () => {
-    const c = cards[i];
-    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
-  }));
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+  window.addEventListener('resize', () => place());
+
+  // Swipe / drag (active card na image par swipe karo to image badlay, baki jagya e project badlay)
+  let startX = 0, dx = 0, dragging = false, moved = false;
+
+  view.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.pcz-card.active .slider-view')) return;
+    dragging = true; moved = false; startX = e.clientX; dx = 0;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) {
+      moved = true;
+      track.style.transition = 'none';
+      place(dx);
+    }
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    track.style.transition = '';
+    if (moved && Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1); else go(i);
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+
+  // Side card par click: e card center ma aave. Drag pachhi aavelo click ignore.
+  view.addEventListener('click', (e) => {
+    if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; return; }
+    const card = e.target.closest('.pcz-card');
+    if (card && !card.classList.contains('active')) go(cards.indexOf(card));
+  }, true);
+
+  track.style.transition = 'none';   // pehli var animation vagar goth-vo
+  go(0);
+  track.offsetWidth;
+  track.style.transition = '';
 }
 
-function renderProjects(animate = false) {
+function renderProjects() {
   const box = document.getElementById('work-grid');
   if (!box || !projects.length) return;
-  box.className = 'fp-grid';
-  const [first, ...rest] = order;
-  box.innerHTML = `
-    <article class="work-card fp-main${animate ? ' anim' : ''}">${mainCardHTML(first)}</article>
-    <div class="fp-list">${rest.map(listItemHTML).join('')}</div>
-    ${carouselHTML()}`;
+  box.className = 'pcz-wrap';
+  box.innerHTML = carouselHTML();
   bindSliders(box);
-  bindCarousel(box);
-}
-
-function pickProject(idx) {
-  const old = order[0];
-  if (ROTATE) order = [idx, ...order.slice(1).filter((i) => i !== idx), old];
-  else        order = [idx, ...projects.map((_, i) => i).filter((i) => i !== idx)];
-  renderProjects(true);
+  bindProjectCarousel(box);
 }
 
 function renderDemos() {
@@ -519,9 +552,6 @@ function closeProject() {
 }
 
 document.addEventListener('click', (e) => {
-  const pick = e.target.closest('[data-pick]');
-  if (pick) pickProject(Number(pick.dataset.pick));
-
   const open = e.target.closest('[data-open]');
   if (open) {
     const isDemo = open.dataset.list === 'demos';
