@@ -573,7 +573,7 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  .services-grid { grid-template-columns: 1fr; }
+  .skills-grid, .services-grid { grid-template-columns: 1fr; }
   .exp-head { flex-wrap: wrap; row-gap: 4px; }
   .exp-body { flex-direction: column; gap: 14px; }
   .form-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -591,16 +591,6 @@ body.modal-open { overflow: hidden; }
   .service-icon svg { width: 56px; height: 56px; }
   .service-num { font-size: 56px; margin-right: -24px; }
 
-  /* Skills: 2 x 2 cards */
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .skill-card { padding: 20px 16px 18px; }
-  .skill-top { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
-  .skill-icon { width: 48px; height: 48px; }
-  .skill-icon img { width: 26px; height: 26px; }
-  .skill-icon svg { width: 24px; height: 24px; }
-  .skill-top h3 { font-size: 18px; }
-  .skill-card p { font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
-  .skill-percent { font-size: 13px; margin-bottom: 6px; }
 }
 
 @media (hover: none) {            /* touch devices */
@@ -612,4 +602,31 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .split .ch { opacity: 1; transform: none; }
+}
+
+/* Projects carousel (mobile / tablet) */
+.pc { display: none; }
+
+@media (max-width: 960px) {
+  .fp-grid { grid-template-columns: minmax(0, 1fr); }
+  .fp-main, .fp-list { display: none; }
+
+  .pc { display: block; min-width: 0; }
+  .pc-track {
+    position: relative; display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 4px 0 8px;
+  }
+  .pc-track::-webkit-scrollbar { display: none; }
+  .pc-card { flex: 0 0 88%; scroll-snap-align: center; }
+  .pc-card:hover { transform: none; }
+
+  .pc-dots { display: flex; justify-content: center; align-items: center; gap: 8px; padding-top: 16px; }
+  .pc-dot {
+    position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px;
+    background: rgba(15, 23, 42, .2); cursor: pointer; transition: width .3s, background .3s;
+  }
+  .pc-dot::after { content: ""; position: absolute; inset: -10px -4px; }
+  .pc-dot.on { width: 24px; background: var(--primary); }
 }

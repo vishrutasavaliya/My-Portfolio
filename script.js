@@ -396,6 +396,43 @@ function listItemHTML(idx) {
     </button>`;
 }
 
+function carouselHTML() {
+  return `
+    <div class="pc">
+      <div class="pc-track">${projects.map((_, i) =>
+        `<article class="work-card pc-card">${mainCardHTML(i)}</article>`).join('')}</div>
+      <div class="pc-dots">${projects.map((p, i) =>
+        `<button type="button" class="pc-dot${i === 0 ? ' on' : ''}" aria-label="Show ${p.title}"></button>`).join('')}</div>
+    </div>`;
+}
+
+function bindCarousel(root) {
+  const track = root.querySelector('.pc-track');
+  if (!track) return;
+  const cards = [...track.children];
+  const dots  = root.querySelectorAll('.pc-dot');
+
+  const activeIndex = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, min = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < min) { min = d; best = i; }
+    });
+    return best;
+  };
+
+  track.addEventListener('scroll', () => {
+    const a = activeIndex();
+    dots.forEach((d, i) => d.classList.toggle('on', i === a));
+  }, { passive: true });
+
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    const c = cards[i];
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+  }));
+}
+
 function renderProjects(animate = false) {
   const box = document.getElementById('work-grid');
   if (!box || !projects.length) return;
@@ -403,8 +440,10 @@ function renderProjects(animate = false) {
   const [first, ...rest] = order;
   box.innerHTML = `
     <article class="work-card fp-main${animate ? ' anim' : ''}">${mainCardHTML(first)}</article>
-    <div class="fp-list">${rest.map(listItemHTML).join('')}</div>`;
+    <div class="fp-list">${rest.map(listItemHTML).join('')}</div>
+    ${carouselHTML()}`;
   bindSliders(box);
+  bindCarousel(box);
 }
 
 function pickProject(idx) {
