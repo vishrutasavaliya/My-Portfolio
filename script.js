@@ -18,8 +18,8 @@
 const skills = [
   { name: 'Android',    icon: 'Images/android.png',   text: 'I build Android apps with a clean look and smooth performance.',   percent: 90 },
   { name: 'WordPress',  icon: 'Images/wordpress.png', text: 'I create WordPress websites, from setup to a finished design.',    percent: 85 },
-  { name: 'HTML & CSS', icon: 'Images/html.png',      text: 'I write simple, responsive pages that look good on every screen.', percent: 75 },
-  { name: 'Figma',      icon: 'Images/figma.png',     text: 'I design simple, clean screens before building them.',             percent: 60 },
+  { name: 'HTML & CSS', icon: 'Images/html.png',      text: 'I write simple, responsive pages that look good on every screen.', percent: 85 },
+  { name: 'Figma',      icon: 'Images/figma.png',     text: 'I design simple, clean screens before building them.',             percent: 80 },
 ];
 
 // Number (01, 02...) auto aavse.
@@ -31,7 +31,7 @@ const services = [
   },
   {
     title: 'WordPress Websites',
-    text: 'I set up and design WordPress websites for portfolios, blogs and small businesses.',
+    text: 'I build WordPress websites for portfolios, blogs and small businesses, easy for you to manage and update.',
     icon: '<svg viewBox="0 0 72 72" fill="none"><path d="M26 2 4 40h18l-6 30 28-42H26z" fill="#5468ff"/><path d="M46 14 30 42h14l-4 22 26-34H52z" stroke="#3b3f5c" stroke-width="1.2"/></svg>'
   },
   {
@@ -41,7 +41,7 @@ const services = [
   },
   {
     title: 'Website Deployment',
-    text: 'I put websites live using Git and Vercel, so they are fast and easy to share.',
+    text: 'I take your finished website live on the internet, so it loads fast and is easy to share with anyone.',
     icon: '<svg viewBox="0 0 72 72" fill="none"><path d="M36 36C36 14 20 4 4 4c0 20 12 32 32 32z" stroke="#3b3f5c" stroke-width="1.2"/><path d="M36 36C36 14 52 4 68 4c0 20-12 32-32 32z" fill="#5468ff"/><path d="M36 36C36 58 20 68 4 68c0-20 12-32 32-32z" stroke="#3b3f5c" stroke-width="1.2"/><path d="M36 36c0 22 16 32 32 32 0-20-12-32-32-32z" fill="#5468ff"/></svg>'
   },
 ];
@@ -57,7 +57,7 @@ const contacts = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
   },
   {
-    label: 'Address', value: 'Your City, India', href: '',
+    label: 'Address', value: 'Surat, India', href: '',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>'
   },
 ];
@@ -65,19 +65,24 @@ const contacts = [
 // Navo job umervo hoy to ek navi { ... }, line umero. logo: 'Images/xyz.png' (optional)
 const experiences = [
   {
-    role: 'Android Developer', period: 'Oct 2024 – Present',
+    role: 'Android Developer', period: 'May 2026 – Present',
+    company: 'Self Employed', place: '',
+    text: 'Building Android apps and WordPress websites for clients, from design to launch.'
+  },
+  {
+    role: 'Senior Android Developer', period: 'Oct 2024 – Apr 2026',
     company: 'SoftWhiz Infotech', place: '',
-    text: 'Building scalable Android apps with MVVM, RxJava and Dagger, using Room for complex databases. I work on file and image uploads through APIs and chat features, and I also coordinate multiple projects with the team.'
+    text: 'Built scalable Android apps with MVVM, RxJava and Dagger, using Room for complex databases. Worked on file and image uploads through APIs and interactive chat features, and coordinated multiple projects alongside the team.'
   },
   {
-    role: 'Android Developer', period: 'Oct 2023 – Oct 2024',
+    role: 'Senior Android Developer', period: 'Oct 2023 – Oct 2024',
     company: 'Riseup Infotech', place: 'Jakatnaka, Surat',
-    text: 'Worked with MVVM, RxJava and Dagger, Room with multiple tables and API calls for file and image uploads. Built chat features with animations, text to speech, custom camera and gallery, and Material 3 UI.'
+    text: 'Built Android apps with MVVM, RxJava, Dagger and multi-table Room. Added chat with typing animations, text to speech, custom camera and gallery, and Material 3 UI, using Glide and Markwon with solid permission handling.'
   },
   {
-    role: 'Android Developer', period: 'Sep 2021 – Sep 2023',
+    role: 'Senior Android Developer', period: 'Sep 2021 – Sep 2023',
     company: 'Xitij Infotech', place: 'Mota Varachha, Surat',
-    text: 'Worked with APIs, Firebase and Jira while leading a team of Android developers. Managed multiple projects, fixed bugs and improved performance to deliver reliable apps.'
+    text: 'Worked with APIs, Firebase and Jira while leading a team of Android developers. Managed multiple projects and focused on performance, bug fixing and reliable, responsive apps.'
   },
   {
     role: 'Android Developer', period: 'Sep 2020 – Aug 2021',
@@ -267,11 +272,11 @@ function renderServices() {
 function renderExperience() {
   const box = document.getElementById('exp-grid');
   if (!box) return;
-  box.innerHTML = experiences.map((x) => {
+  box.innerHTML = experiences.map((x, idx) => {
     const initials = x.company.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
     const logo = x.logo ? `<img src="${x.logo}" alt="${x.company}">` : initials;
     return `
-      <div class="exp-card">
+      <div class="exp-card${idx === 0 ? ' exp-current' : ''}">
         <div class="exp-head">
           <span class="exp-dot"></span>
           <h3 class="exp-role">${x.role}</h3>
@@ -317,13 +322,6 @@ function fillServiceOptions() {
 function renderFooter() {
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
-
-  const sv = document.getElementById('footer-services');
-  if (sv) sv.innerHTML = services.map((s) => `<li><a href="#services">${s.title}</a></li>`).join('');
-
-  const ct = document.getElementById('footer-contact');
-  if (ct) ct.innerHTML = contacts.filter((c) => c.href)
-    .map((c) => `<li><a href="${c.href}">${c.value}</a></li>`).join('');
 }
 
 renderSkills();
