@@ -316,29 +316,60 @@ function sliderHTML(images, alt, kind = 'illustrative design') {
   const many = images.length > 1;
   return `
     <div class="slider">
-      <div class="slides">${images.map((src) => `<img src="${src}" alt="${alt} (${kind})" loading="lazy">`).join('')}</div>
-      ${many ? `
-        <button class="s-btn prev" type="button" aria-label="Previous image">${ARROW_L}</button>
-        <button class="s-btn next" type="button" aria-label="Next image">${ARROW_R}</button>
-        <div class="dots">${images.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"></span>`).join('')}</div>` : ''}
+      <div class="slider-view">
+        <div class="slides">${images.map((src) => `<img src="${src}" alt="${alt} (${kind})" loading="lazy" draggable="false">`).join('')}</div>
+        ${many ? `
+          <button class="s-btn prev" type="button" aria-label="Previous image">${ARROW_L}</button>
+          <button class="s-btn next" type="button" aria-label="Next image">${ARROW_R}</button>` : ''}
+      </div>
+      ${many ? `<div class="dots">${images.map((_, i) =>
+        `<button type="button" class="dot${i === 0 ? ' on' : ''}" aria-label="Go to image ${i + 1}"></button>`).join('')}</div>` : ''}
     </div>`;
 }
 
 function bindSliders(root) {
   root.querySelectorAll('.slider').forEach((sl) => {
+    const view  = sl.querySelector('.slider-view');
     const slides = sl.querySelector('.slides');
-    const dots = sl.querySelectorAll('.dots span');
+    const dots  = sl.querySelectorAll('.dot');
     const n = slides.children.length;
     let i = 0;
+
     const go = (k) => {
       i = (k + n) % n;
       slides.style.transform = `translateX(-${i * 100}%)`;
       dots.forEach((d, j) => d.classList.toggle('on', j === i));
     };
+
     const prev = sl.querySelector('.prev');
     const next = sl.querySelector('.next');
     if (prev) prev.addEventListener('click', () => go(i - 1));
     if (next) next.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+
+    if (n < 2) return;
+
+    // Swipe / drag
+    let startX = 0, dx = 0, dragging = false;
+    view.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.s-btn')) return;
+      dragging = true; startX = e.clientX; dx = 0;
+      slides.style.transition = 'none';
+      view.setPointerCapture(e.pointerId);
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      dx = e.clientX - startX;
+      slides.style.transform = `translateX(calc(-${i * 100}% + ${dx}px))`;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      slides.style.transition = '';
+      if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1); else go(i);
+    };
+    view.addEventListener('pointerup', end);
+    view.addEventListener('pointercancel', end);
   });
 }
 
@@ -479,6 +510,24 @@ function setHeaderSpace() {
 setHeaderSpace();
 window.addEventListener('load', setHeaderSpace);
 window.addEventListener('resize', setHeaderSpace);
+
+/* Mobile menu */
+const menuBtn  = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+function setMenu(open) {
+  header.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  navLinks.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#header')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 860) setMenu(false); });
+}
+
 
 /* ---------- 5. SMOOTH SCROLL (mouse wheel) ---------- */
 let current = window.scrollY, target = current, animating = false;

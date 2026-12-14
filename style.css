@@ -348,7 +348,7 @@ select.field {
 .work-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(84, 104, 255, .14); }
 
 /* Slider */
-.slider { position: relative; overflow: hidden; background: #eaf2ff; }
+/*.slider { position: relative; overflow: hidden; background: #eaf2ff; }
 .slides { display: flex; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
 .slides img { flex: 0 0 100%; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
 .s-btn {
@@ -364,7 +364,36 @@ select.field {
 .slider:hover .s-btn, .s-btn:focus-visible { opacity: 1; }
 .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
 .dots span { width: 7px; height: 7px; border-radius: 99px; background: rgba(15, 23, 42, .25); transition: width .3s, background .3s; }
-.dots span.on { width: 22px; background: var(--primary); }
+.dots span.on { width: 22px; background: var(--primary); } */
+
+/* Slider (carousel) */
+.slider { --slide-ratio: 3 / 2; }   /* image ni ratio ahi thi badlay */
+.slider-view { position: relative; overflow: hidden; background: #eaf2ff; touch-action: pan-y; }
+.slides { display: flex; transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+.slides img {
+  flex: 0 0 100%; width: 100%; aspect-ratio: var(--slide-ratio);
+  object-fit: contain; display: block; user-select: none; -webkit-user-drag: none;
+}
+.s-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .94); color: var(--text); display: grid; place-items: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .18); opacity: 0; transition: opacity .25s, background .25s;
+}
+.s-btn svg { width: 18px; height: 18px; }
+.s-btn:hover { background: #fff; }
+.s-btn.prev { left: 10px; }
+.s-btn.next { right: 10px; }
+.slider:hover .s-btn, .s-btn:focus-visible { opacity: 1; }
+
+.dots { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 14px 0 0; }
+.dot {
+  position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px;
+  background: rgba(15, 23, 42, .2); cursor: pointer; transition: width .3s, background .3s;
+}
+.dot::after { content: ""; position: absolute; inset: -10px -4px; }   /* tap area moti */
+.dot.on { width: 24px; background: var(--primary); }
+.demo-card .slides img { object-fit: cover; object-position: top; }  /* demo screenshots jem hata tem */
 
 /* Card text */
 .work-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
@@ -511,7 +540,8 @@ body.modal-open { overflow: hidden; }
   .contact-grid { grid-template-columns: 1fr; gap: 50px; }
 }
 
-@media (max-width: 860px) {
+/* @media (max-width: 860px) {
+  
   .nav-links { display: none; }
   .navbar .btn { font-size: 15px; padding: 12px 22px; }
 
@@ -523,6 +553,52 @@ body.modal-open { overflow: hidden; }
   .section { padding: 50px 20px; }
   .section-head { margin-bottom: 36px; }
   .exp-grid { grid-template-columns: 1fr; }
+} */
+
+@media (max-width: 860px) {
+  .navbar > .btn { display: none; }          /* CTA have menu ni andar */
+
+  .menu-toggle {
+    display: block; position: relative; flex: none;
+    width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: #e3e8ff; cursor: pointer;
+  }
+  .menu-toggle span {
+    position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px;
+    background: var(--primary); transition: transform .3s, top .3s, opacity .2s;
+  }
+  .menu-toggle span:nth-child(1) { top: 15px; }
+  .menu-toggle span:nth-child(2) { top: 21px; }
+  .menu-toggle span:nth-child(3) { top: 27px; }
+  .menu-open .menu-toggle span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+  .site-header.menu-open { background: #fff; }
+
+  .nav-links {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100vh - 80px); overflow-y: auto;
+    padding: 6px 24px 22px; background: #fff;
+    border-top: 1px solid rgba(84, 104, 255, .12);
+    box-shadow: 0 18px 30px rgba(84, 104, 255, .12);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .25s, transform .25s, visibility .25s;
+  }
+  .site-header.menu-open .nav-links { opacity: 1; visibility: visible; transform: none; }
+  .nav-links li a { padding: 14px 0; border-bottom: 1px solid #eef1ff; }
+
+  .nav-links .nav-cta { display: block; margin-top: 18px; }
+  .nav-links .nav-cta a {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px; border: 0; border-radius: 999px;
+    background: var(--primary); color: #fff;
+  }
+  .nav-links .nav-cta a:hover { background: var(--primary-dark); color: #fff; }
+  .nav-cta svg { width: 16px; height: 16px; }
+
+  .badge { left: -36px; }
 }
 
 @media (max-width: 600px) {
@@ -535,6 +611,23 @@ body.modal-open { overflow: hidden; }
   .work-grid { grid-template-columns: 1fr; }
 .modal-content { padding: 22px 20px 26px; }
 .modal-content h3 { font-size: 24px; }
+
+.service-card { min-height: 0; padding: 28px 24px 26px; }
+  .service-card h3 { font-size: 22px; }
+  .service-card p { font-size: 15px; line-height: 1.6; }
+  .service-mid { margin: 22px 0; }
+  .service-icon svg { width: 56px; height: 56px; }
+  .service-num { font-size: 56px; margin-right: -24px; }
+
+   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .skill-card { padding: 20px 16px 18px; }
+  .skill-top { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .skill-icon { width: 48px; height: 48px; }
+  .skill-icon img { width: 26px; height: 26px; }
+  .skill-icon svg { width: 24px; height: 24px; }
+  .skill-top h3 { font-size: 18px; }
+  .skill-card p { font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+  .skill-percent { font-size: 13px; margin-bottom: 6px; }
 }
 
 @media (hover: none) {            /* touch devices ma cursor nahi */
@@ -545,3 +638,10 @@ body.modal-open { overflow: hidden; }
   * { transition: none !important; }
   .split .ch { opacity: 1; transform: none; }
 }
+
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+/* ===== MOBILE FIXES: style.css na sav end ma ===== */
+.menu-toggle, .nav-cta { display: none; }   /* web par chhupela */
