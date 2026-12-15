@@ -1,0 +1,27 @@
+/* =====================================================
+   css/base.css: variables, reset, body
+   ===================================================== */
+
+:root {
+  --primary: #5468ff;
+  --primary-dark: #3f51e0;
+  --bg: #f6f8ff;
+  --text: #0f172a;
+  --muted: #5b6478;
+  --font-head: 'Urbanist', sans-serif;
+  --font-body: 'Urbanist', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 250 250' fill='none' stroke='%235468ff' stroke-opacity='.05' stroke-width='1.5'%3E%3Cpath d='M0 0H250V250H0Z'/%3E%3Ccircle cx='125' cy='125' r='125'/%3E%3Ccircle cx='0' cy='0' r='90'/%3E%3Ccircle cx='250' cy='250' r='90'/%3E%3Ccircle cx='125' cy='125' r='45'/%3E%3C/svg%3E");
+  background-size: 250px 250px;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
