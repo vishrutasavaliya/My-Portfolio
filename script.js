@@ -65,7 +65,7 @@ const contacts = [
 // Navo job umervo hoy to ek navi { ... }, line umero. logo: 'Images/xyz.png' (optional)
 const experiences = [
   {
-    role: 'Android Developer', period: 'May 2026 – Present',
+    role: 'Android & Web Developer', period: 'May 2026 – Present',
     company: 'Self Employed', place: '',
     text: 'Building Android apps and WordPress websites for clients, from design to launch.'
   },
