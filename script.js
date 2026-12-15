@@ -16,10 +16,10 @@
 
 // icon: image no path ('Images/...') ke nano text ('JS'). percent: 0 thi 100.
 const skills = [
-  { name: 'Android',    icon: 'Images/android.png',   text: 'I build Android apps with a clean look and smooth performance.',   percent: 90 },
-  { name: 'WordPress',  icon: 'Images/wordpress.png', text: 'I create WordPress websites, from setup to a finished design.',    percent: 85 },
-  { name: 'HTML & CSS', icon: 'Images/html.png',      text: 'I write simple, responsive pages that look good on every screen.', percent: 85 },
-  { name: 'Figma',      icon: 'Images/figma.png',     text: 'I design simple, clean screens before building them.',             percent: 80 },
+  { name: 'Android',    icon: 'assets/images/skills/android.png',   text: 'I build Android apps with a clean look and smooth performance.',   percent: 90 },
+  { name: 'WordPress',  icon: 'assets/images/skills/wordpress.png', text: 'I create WordPress websites, from setup to a finished design.',    percent: 85 },
+  { name: 'HTML & CSS', icon: 'assets/images/skills/html.png',      text: 'I write simple, responsive pages that look good on every screen.', percent: 85 },
+  { name: 'Figma',      icon: 'assets/images/skills/figma.png',     text: 'I design simple, clean screens before building them.',             percent: 80 },
 ];
 
 // Number (01, 02...) auto aavse.
@@ -99,7 +99,7 @@ const projects = [
   {
     title: 'One-to-One Video Call and Chat App',
     type: 'Client project',
-    images: ['Images/call-1.webp', 'Images/call-2.webp', 'Images/call-3.webp'],
+    images: ['assets/images/projects/call-1.webp', 'assets/images/projects/call-2.webp', 'assets/images/projects/call-3.webp'],
     summary: 'Users log in with a mobile number and OTP, Google or email, browse people from different countries, and start one-to-one chats or video calls. Calls use coins that users can buy.',
     details: 'The app opens with a splash screen and a login page where users can sign in with a mobile number and OTP, with Google or with email. The discover screen shows people who can be filtered by country, and each person has a profile with an about section, interests and languages. From there a user can start a chat or a one-to-one video call. During a call the screen shows a timer and the coin rate per minute. Users have their own profile with a coin balance, a favorites list, and a screen to buy coin packs.',
     features: [
@@ -117,7 +117,7 @@ const projects = [
   {
     title: 'Create Post and Short Video App',
     type: 'Client project',
-    images: ['Images/video-1.webp', 'Images/video-2.webp', 'Images/video-3.webp'],
+    images: ['assets/images/projects/video-1.webp', 'assets/images/projects/video-2.webp', 'assets/images/projects/video-3.webp'],
     summary: 'Users sign up with email or Google, share posts and short videos in a social feed, and follow other people. Videos can be recorded in the app or picked from the gallery.',
     details: 'The app opens with a splash screen and a login page where users can sign in with email or Google. The home screen is a social feed of posts and short videos. Users can create a video by recording it with a custom camera inside the app, or by uploading one from the gallery. Each user has a profile that shows all their own posts and videos, along with their followers and following lists.',
     features: [
@@ -133,7 +133,7 @@ const projects = [
   {
     title: 'Expense Manager App',
     type: 'Company project',
-    images: ['Images/expense-1.webp', 'Images/expense-2.webp', 'Images/expense-3.webp'],
+    images: ['assets/images/projects/expense-1.webp', 'assets/images/projects/expense-2.webp', 'assets/images/projects/expense-3.webp'],
     summary: 'Users track daily income and expenses with charts, add transactions with categories and receipts, and split shared expenses in groups. Group balances can be settled and exported as a PDF report.',
     details: 'After logging in with email or Google, users see a dashboard with today, monthly and yearly views, an income versus expense chart and their recent transactions. They can add an expense or income with a category, date and time, account, notes and a receipt. Users can also create groups with members to share expenses. Each group shows the total spend, who owes whom, and recent activity, and users can settle up and export the group report as a PDF to download or share. The profile screen has monthly budget limits, saved reports and a light or dark theme.',
     features: [
@@ -153,7 +153,7 @@ const projects = [
   {
     title: 'Online Course App',
     type: 'Company project',
-    images: ['Images/course-1.webp', 'Images/course-2.webp', 'Images/course-3.webp'],
+    images: ['assets/images/projects/course-1.webp', 'assets/images/projects/course-2.webp', 'assets/images/projects/course-3.webp'],
     summary: 'Learners pick a technology, such as Flutter basics or Android, and watch lessons in a video player with PDF notes. Videos and PDFs unlock after purchase.',
     details: 'Learners browse courses grouped by technology, such as Flutter basics, Android and more. Each course opens on a page with a video player at the top, where the first lesson plays by default, and the course parts listed below. Every part can be expanded or collapsed with an arrow and has a YouTube link and a PDF to download. After purchase, tapping a link changes the video in the player. Without a purchase, the app asks the learner to buy first.',
     features: [
@@ -172,7 +172,7 @@ const projects = [
   {
     title: 'Contacts Manager App',
     type: 'Company project',
-    images: ['Images/contacts-1.webp', 'Images/contacts-2.webp', 'Images/contacts-3.webp'],
+    images: ['assets/images/projects/contacts-1.webp', 'assets/images/projects/contacts-2.webp', 'assets/images/projects/contacts-3.webp'],
     summary: 'Users save and manage their contacts with photos, search, favorites and recent calls. Contacts can be added, edited and deleted, and the app has light and dark themes.',
     details: 'The app opens on a contacts list sorted alphabetically, with a search bar and a row of favorites for quick access. Users can add a new contact with a photo, name, phone number, email, company and group, and later edit or delete it. Each contact has a details page with quick actions to call, message, video call or email. There are separate screens for favorites and for recent calls, with a filter for missed calls. The settings screen lets users change the theme between system, light and dark, choose how contacts are sorted, and import or export contacts.',
     features: [
@@ -196,7 +196,7 @@ const projects = [
 const demos = [
   {
     title: 'Luxury Jewellery Website',
-    images: ['Images/jewellery-site.webp'],
+    images: ['assets/images/websites/jewellery-site.webp'],
     summary: 'A luxury diamond jewellery website that shows rings, necklaces and bracelets in clean collection pages. Visitors can only view the designs and send an inquiry, there is no buying.',
     details: 'This is a catalogue style website for a luxury diamond jewellery brand. The home page opens with a full width banner image and the heading Luxury Diamond Pieces. Below it, the jewellery is grouped into collections such as Rings, Necklaces, Bracelets and Jewellery in Motion. Each collection has a short description and a row of product photos on a dark background, so the diamonds stand out. There is no cart or online payment. Visitors only browse the designs and send an inquiry about a piece they like. The layout is responsive, so on mobile the collections turn into a simple two column grid with a menu and search.',
     pages: [
@@ -213,7 +213,7 @@ const demos = [
   },
   {
     title: 'Portfolio Website',
-    images: ['Images/portfolio-site.webp'],
+    images: ['assets/images/websites/portfolio-site.webp'],
     summary: 'A clean personal portfolio website with a hero section, about and skills, a services grid and a testimonials slider. It works well on phone, tablet and desktop.',
     details: 'This is a personal portfolio website. It opens with a hero section that has a greeting, a short intro, a call to action button and a profile photo. The about section shows key numbers, such as completed projects and happy clients, along with skill bars. The services section lists the work in a neat card grid, and a testimonials slider with arrows shows what clients say. The navigation bar links to all the main pages, and the layout adapts to mobile, tablet and desktop screens.',
     pages: [
