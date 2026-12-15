@@ -57,7 +57,7 @@ const contacts = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
   },
   {
-    label: 'Address', value: 'Surat, India', href: '',
+    label: 'Address', value: 'Surat, Gujarat, India', href: '',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>'
   },
 ];
@@ -322,6 +322,13 @@ function fillServiceOptions() {
 function renderFooter() {
   const yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
+
+  const sv = document.getElementById('footer-services');
+  if (sv) sv.innerHTML = services.map((s) => `<li><a href="#services">${s.title}</a></li>`).join('');
+
+  const ct = document.getElementById('footer-contact');
+  if (ct) ct.innerHTML = contacts.filter((c) => c.href)
+    .map((c) => `<li><a href="${c.href}">${c.value}</a></li>`).join('');
 }
 
 renderSkills();
