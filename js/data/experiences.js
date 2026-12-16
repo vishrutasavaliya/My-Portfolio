@@ -7,7 +7,7 @@ export const experiences = [
   },
   {
     role: 'Senior Android Developer', period: 'Oct 2024 – Apr 2026',
-    company: 'SoftWhiz Infotech', place: '',
+    company: 'SoftWhiz Infotech', place: 'Mota Varachha, Surat',
     text: 'Built scalable Android apps with MVVM, RxJava and Dagger, using Room for complex databases. Worked on file and image uploads through APIs and interactive chat features, and coordinated multiple projects alongside the team.'
   },
   {

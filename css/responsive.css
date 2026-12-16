@@ -81,6 +81,10 @@
   .badge { left: -36px; top: 38%; width: 80px; height: 108px; border-radius: 40px; }
 
   .section { padding: 50px 20px; }
+
+  /* Back to top button: kinara taraf, nano */
+  .to-top { right: 10px; bottom: 18px; width: 46px; height: 46px; }
+  .to-top svg { width: 20px; height: 20px; }
   .demo-grid { grid-template-columns: minmax(0, 1fr); }
   .section-head { margin-bottom: 36px; }
   .exp-grid { grid-template-columns: 1fr; }
