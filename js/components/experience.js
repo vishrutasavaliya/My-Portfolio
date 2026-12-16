@@ -15,11 +15,11 @@ export function renderExperience() {
         </div>
         <div class="exp-body">
           <div class="exp-logo">${logo}</div>
-          <div>
+          <div class="exp-meta">
             <h4 class="exp-company">${x.company}</h4>
             ${x.place ? `<span class="exp-place">${x.place}</span>` : ''}
-            <p>${x.text}</p>
           </div>
+          <p class="exp-text">${x.text}</p>
         </div>
       </div>`;
   }).join('');

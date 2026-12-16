@@ -93,7 +93,11 @@
 @media (max-width: 600px) {
   .skills-grid, .services-grid { grid-template-columns: 1fr; }
   .exp-head { flex-wrap: wrap; row-gap: 4px; }
-  .exp-body { flex-direction: column; gap: 14px; }
+  /* Experience card: logo ni baju ma name ane location, niche full width description */
+  .exp-body { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
+  .exp-logo { grid-row: 1; width: 48px; height: 48px; font-size: 16px; align-self: center; }
+  .exp-meta { align-self: center; padding-bottom: 0; }
+  .exp-body p { grid-column: 1 / -1; margin-top: 14px; }
   .form-grid { grid-template-columns: 1fr; gap: 20px; }
   .contact-card { padding: 24px; }
   .contact-value { font-size: 18px; }

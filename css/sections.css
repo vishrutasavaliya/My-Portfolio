@@ -197,7 +197,13 @@
 .exp-role { flex: 1; font-family: var(--font-head); font-weight: 600; font-size: 20px; }
 .exp-period { color: var(--muted); font-size: 15px; white-space: nowrap; }
 
-.exp-body { display: flex; align-items: flex-start; gap: 22px; padding: 26px; background: #f8f9ff; }
+.exp-body {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 22px; align-items: start;
+  padding: 26px; background: #f8f9ff;
+}
+.exp-logo { grid-row: 1 / span 2; }          /* logo dabi baju, text jamni baju */
+.exp-meta { grid-column: 2; padding-bottom: 8px; }
+.exp-text { grid-column: 2; }
 .exp-logo {
   width: 56px; height: 56px; border-radius: 12px; flex: none;
   background: #fff; border: 1px solid #e3e8ff; color: var(--primary);
@@ -206,8 +212,9 @@
 }
 .exp-logo img { width: 70%; height: 70%; object-fit: contain; display: block; }
 .exp-company { font-family: var(--font-head); font-weight: 600; font-size: 19px; margin-bottom: 2px; }
-.exp-place { display: block; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-.exp-body p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-top: 8px; }
+.exp-company:last-child { margin-bottom: 0; }
+.exp-place { display: block; color: var(--muted); font-size: 14px; }
+.exp-body p { color: var(--muted); font-size: 15px; line-height: 1.7; }
 
 
 /* ---------- 9. Contact ---------- */
